@@ -1,0 +1,53 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  name      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  flows     Flow[]
+}
+
+model Flow {
+  id          String      @id @default(uuid())
+  name        String
+  description String?
+  nodes       Json // Store nodes array
+  edges       Json // Store edges array
+  isActive    Boolean     @default(true)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  userId      String
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  executions  Execution[]
+
+  @@index([userId])
+}
+
+model Execution {
+  id          String    @id @default(uuid())
+  flowId      String
+  flow        Flow      @relation(fields: [flowId], references: [id], onDelete: Cascade)
+  status      String // 'pending', 'running', 'completed', 'failed'
+  startTime   DateTime  @default(now())
+  endTime     DateTime?
+  duration    Int? // Duration in milliseconds
+  error       String?
+  logs        Json? // Store execution logs
+  nodeResults Json? // Store results from each node
+  createdAt   DateTime  @default(now())
+
+  @@index([flowId])
+  @@index([status])
+}

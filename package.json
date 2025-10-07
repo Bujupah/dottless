@@ -1,0 +1,27 @@
+{
+  "name": "dottless-workspace",
+  "private": true,
+  "version": "0.0.0",
+  "workspaces": [
+    "dottless",
+    "api.dottless"
+  ],
+  "packageManager": "yarn@4.6.0",
+  "scripts": {
+    "dev": "yarn workspace dottless dev",
+    "dev:api": "yarn workspace api.dottless dev",
+    "build": "yarn workspace dottless build",
+    "build:api": "yarn workspace api.dottless build",
+    "lint": "yarn workspace dottless lint",
+    "preview": "yarn workspace dottless preview",
+    "install:all": "yarn install",
+    "clean": "yarn workspaces foreach run clean",
+    "db:generate": "yarn workspace api.dottless prisma:generate",
+    "db:migrate": "yarn workspace api.dottless prisma:migrate",
+    "db:push": "yarn workspace api.dottless prisma:push",
+    "db:studio": "yarn workspace api.dottless prisma:studio"
+  },
+  "dependencies": {
+    "@radix-ui/react-label": "^2.1.7"
+  }
+}

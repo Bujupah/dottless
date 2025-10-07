@@ -1,0 +1,37 @@
+version: "3.8"
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: dottless-postgres
+    environment:
+      POSTGRES_DB: dottless
+      POSTGRES_USER: dottless
+      POSTGRES_PASSWORD: dottless_password
+    ports:
+      - "5433:5432" # Using port 5433 to avoid conflict with local PostgreSQL
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - dottless-network
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: dottless-redis
+    ports:
+      - "6380:6379" # Using port 6380 to avoid conflict with default Redis port
+    volumes:
+      - redis_data:/data
+    networks:
+      - dottless-network
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  dottless-network:
+    driver: bridge
